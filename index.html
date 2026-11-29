@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso Completo de Phrasing (Biblearc) — 100% Offline en Español</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --primary: #1e3a5f;
+      --primary-2: #2b5876;
+      --gold: #b89b3c;
+      --gold-soft: #fef9e7;
+      --border: #dce3ec;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --sidebar-w: 320px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-2: #0284c7;
+      --gold: #eab308;
+      --gold-soft: #292524;
+      --border: #334155;
+      --success: #4ade80;
+      --success-bg: #052e16;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: linear-gradient(135deg, #1e3a5f, #2b5876);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar h1 { margin: 0; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .top-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .top-btn:hover { background: rgba(255,255,255,0.24); }
+    .top-btn.active { background: #eab308; color: #0f172a; border-color: #eab308; }
+
+    .layout {
+      display: flex;
+      padding-top: 58px;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      height: calc(100vh - 58px);
+      position: sticky;
+      top: 58px;
+      overflow-y: auto;
+      padding: 12px;
+      transition: margin-left 0.2s ease;
+    }
+    .sidebar.collapsed { margin-left: calc(var(--sidebar-w) * -1); }
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 58px;
+        z-index: 45;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.25);
+      }
+    }
+
+    .progress-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+    }
+    .pbar { height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .pbar-fill { height: 100%; background: var(--gold); width: 0%; transition: width 0.25s; }
+
+    .lesson-group { margin-bottom: 8px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .lesson-head {
+      width: 100%;
+      background: var(--surface-alt);
+      border: none;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .lesson-head:hover { filter: brightness(0.97); }
+    .lesson-steps { display: none; padding: 6px; background: var(--surface); }
+    .lesson-group.open .lesson-steps { display: block; }
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .step-btn:hover { background: var(--surface-alt); }
+    .step-btn.active { background: #e0f2fe; color: #0c4a6e; border-color: #38bdf8; font-weight: 700; }
+    body.dark .step-btn.active { background: #0c4a6e; color: #e0f2fe; }
+    .pill {
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+    .pill.done { background: var(--success-bg); color: var(--success); font-weight: 700; }
+    .pill.pending { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 28px 60px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    @media (max-width: 650px) { .main { padding: 16px 14px 48px; } }
+
+    .paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 650px) { .paper { padding: 18px 16px; } }
+
+    .step-meta {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .breadcrumb { font-size: 0.82rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .step-meta h2 { margin: 6px 0 0; font-size: 1.6rem; color: var(--primary); }
+
+    .callout {
+      padding: 15px 18px;
+      border-radius: 10px;
+      margin: 18px 0;
+      border-left: 4px solid var(--primary-2);
+      background: var(--surface-alt);
+    }
+    .callout.prayer { background: var(--gold-soft); border-left-color: var(--gold); font-style: italic; }
+    .callout.emphasized { background: #eff6ff; border-left-color: #1d4ed8; }
+    body.dark .callout.emphasized { background: #172554; }
+    .callout.rule { background: #fef3c7; border-left-color: #d97706; }
+    body.dark .callout.rule { background: #451a03; }
+    .callout-title { font-weight: 700; margin-bottom: 5px; font-style: normal; color: var(--primary); }
+
+    blockquote {
+      margin: 18px 0;
+      padding: 16px 20px;
+      border-left: 4px solid var(--gold);
+      background: var(--surface-alt);
+      border-radius: 0 10px 10px 0;
+      white-space: pre-line;
+      font-size: 0.95rem;
+    }
+
+    .media-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin: 16px 0;
+    }
+    .media-card.video { border-left: 5px solid #2563eb; }
+    .media-card.pdf { border-left: 5px solid #dc2626; }
+    .media-info h4 { margin: 0 0 3px; font-size: 0.98rem; }
+    .media-info p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .img-figure {
+      margin: 18px 0;
+      text-align: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .img-figure img { max-width: 100%; height: auto; border-radius: 6px; }
+    .img-figure figcaption { margin-top: 8px; font-size: 0.84rem; color: var(--muted); }
+    .img-missing {
+      display: none;
+      padding: 16px;
+      border: 1px dashed var(--gold);
+      border-radius: 8px;
+      background: var(--gold-soft);
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e3a5f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #2b5876; }
+    .btn.secondary { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--border); }
+    .btn.success { background: #15803d; }
+
+    .quiz-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px 0;
+      background: var(--surface-alt);
+    }
+    .quiz-q {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-bottom: 12px;
+    }
+    .quiz-q p { margin: 0 0 8px; font-weight: 600; font-size: 0.93rem; }
+    .quiz-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="text"], select, textarea {
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .fb { margin-top: 6px; font-size: 0.84rem; font-weight: 600; }
+    .fb.ok { color: var(--success); }
+    .fb.err { color: var(--danger); }
+
+    .step-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pending-box {
+      text-align: center;
+      padding: 36px 20px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .lab-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px dashed var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="top-btn" onclick="toggleSidebar()" title="Mostrar/ocultar índice">☰ Índice</button>
+      <h1>📖 Curso de Phrasing (Biblearc) — Español Offline</h1>
+    </div>
+    <div class="topbar-actions">
+      <button class="top-btn" id="nav-course" onclick="setView('course')">📚 Curso</button>
+      <button class="top-btn" id="nav-pdfs" onclick="setView('pdfs')">📄 Biblioteca PDF</button>
+      <button class="top-btn" id="nav-lab" onclick="setView('lab')">🛠️ Laboratorio</button>
+      <button class="top-btn" onclick="toggleDark()" title="Modo claro/oscuro">🌓</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="progress-card">
+        <div id="progress-label">Progreso: 0 / 107 pasos</div>
+        <div class="pbar"><div class="pbar-fill" id="progress-fill"></div></div>
+        <div style="margin-top:6px; font-size:0.76rem; color:var(--muted);" id="loaded-label"></div>
+      </div>
+      <div id="sidebar-tree"></div>
+    </aside>
+
+    <main class="main">
+      <div class="paper" id="view-course"></div>
+
+      <div class="paper" id="view-pdfs" style="display:none;">
+        <div class="step-meta">
+          <div class="breadcrumb">Recursos Oficiales del Curso</div>
+          <h2>📄 Biblioteca de PDFs y Hojas de Referencia (Carpeta <code>pdf/</code>)</h2>
+        </div>
+        <p>Coloca los archivos PDF descargados dentro de la carpeta <code>pdf/</code> con el nombre exacto indicado abajo para abrirlos 100% sin internet. Si aún no los has copiado, puedes abrir el enlace original cuando tengas conexión.</p>
+        <div id="pdf-list"></div>
+      </div>
+
+      <div class="paper" id="view-lab" style="display:none;">
+        <div class="step-meta">
+          <div class="breadcrumb">Práctica Interactiva Offline</div>
+          <h2>🛠️ Laboratorio de Fraseo (DIALS)</h2>
+        </div>
+        <p>Practica los pases de <strong>Dividir</strong>, <strong>Sangrar</strong> y <strong>Etiquetar</strong> sin internet. Todo se guarda automáticamente en tu navegador.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button class="btn secondary" onclick="loadLabSample('jn316')">Juan 3:16</button>
+          <button class="btn secondary" onclick="loadLabSample('2ts1')">2 Tesalonicenses 1:1–4</button>
+          <button class="btn secondary" onclick="addLabLine()">+ Línea</button>
+          <button class="btn secondary" onclick="exportLab()">⬇ Exportar JSON</button>
+        </div>
+        <div id="lab-container" style="border:1px solid var(--border); border-radius:10px; overflow:hidden;"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Carga modular de datos: 100% compatible con file:// sin internet -->
+  <script src="data/meta.js"></script>
+  <script src="data/leccion-01.js"></script>
+  <script src="data/leccion-02.js"></script>
+  <script src="data/leccion-03.js"></script>
+  <script src="data/leccion-04.js"></script>
+  <script src="data/leccion-05.js"></script>
+  <script src="data/leccion-06.js"></script>
+  <script src="data/leccion-07.js"></script>
+  <script src="data/leccion-08.js"></script>
+  <script src="data/leccion-09.js"></script>
+  <script src="data/leccion-10.js"></script>
+
+  <script>
+    const STATE_KEY = 'biblearc_phrasing_full_es_v1';
+    const PHRASE_TYPES = ['Conjunction','Participle','Infinitive','Prepositional','Appositional','Relative','Substantival','Genitive','Unmarked'];
+
+    const LAB_SAMPLES = {
+      jn316: [
+        { text: 'Porque de tal manera amó Dios al mundo,', indent: 0, type: 'Conjunction', rel: '' },
+        { text: 'que dio a su Hijo unigénito,', indent: 1, type: 'Conjunction', rel: 'Result' },
+        { text: 'para que todo aquel que cree ... no se pierda,', indent: 2, type: 'Conjunction', rel: 'Purpose' },
+        { text: 'en él', indent: 3, type: 'Prepositional', rel: 'Extraída' },
+        { text: 'mas tenga vida eterna.', indent: 2, type: 'Conjunction', rel: 'Negative-Positive' }
+      ],
+      '2ts1': [
+        { text: 'Pablo, Silvano y Timoteo,', indent: 0, type: 'Unmarked', rel: 'Saludo' },
+        { text: 'a la iglesia de los tesalonicenses', indent: 1, type: 'Prepositional', rel: '' },
+        { text: 'en Dios nuestro Padre y en el Señor Jesucristo:', indent: 2, type: 'Prepositional', rel: '' },
+        { text: 'Gracia a vosotros y paz', indent: 0, type: 'Unmarked', rel: '' },
+        { text: 'de Dios nuestro Padre y del Señor Jesucristo.', indent: 1, type: 'Prepositional', rel: '' }
+      ]
+    };
+
+    let appState = {
+      view: 'course',
+      lessonId: 1,
+      stepIndex: 0,
+      completed: {},
+      dark: false,
+      labLines: JSON.parse(JSON.stringify(LAB_SAMPLES.jn316))
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) appState = Object.assign(appState, JSON.parse(raw));
+      } catch(e) {}
+      if (appState.dark) document.body.classList.add('dark');
+    }
+    function saveState() {
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(appState)); } catch(e) {}
+    }
+
+    function getLessonsArray() {
+      const arr = [];
+      for (let i = 1; i <= 10; i++) {
+        if (window.COURSE_LESSONS && window.COURSE_LESSONS[i]) arr.push(window.COURSE_LESSONS[i]);
+      }
+      return arr;
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    }
+
+    function toggleDark() {
+      appState.dark = !appState.dark;
+      document.body.classList.toggle('dark', appState.dark);
+      saveState();
+    }
+
+    function setView(v) {
+      appState.view = v;
+      ['course','pdfs','lab'].forEach(id => {
+        document.getElementById('view-' + id).style.display = (id === v) ? 'block' : 'none';
+        document.getElementById('nav-' + id).classList.toggle('active', id === v);
+      });
+      if (v === 'pdfs') renderPdfs();
+      if (v === 'lab') renderLab();
+      saveState();
+    }
+
+    function renderSidebar() {
+      const lessons = getLessonsArray();
+      const tree = document.getElementById('sidebar-tree');
+      tree.innerHTML = '';
+      let totalSteps = 0, doneSteps = 0, loadedSteps = 0;
+
+      lessons.forEach(lesson => {
+        const group = document.createElement('div');
+        group.className = 'lesson-group' + (lesson.id === appState.lessonId ? ' open' : '');
+        const head = document.createElement('button');
+        head.className = 'lesson-head';
+        const lLoaded = lesson.steps.filter(s => s.loaded).length;
+        head.innerHTML = `<span>${lesson.shortTitle}</span><span style="font-size:0.74rem; color:var(--muted);">${lLoaded}/${lesson.steps.length}</span>`;
+        head.onclick = () => group.classList.toggle('open');
+
+        const stepsDiv = document.createElement('div');
+        stepsDiv.className = 'lesson-steps';
+
+        lesson.steps.forEach((st, idx) => {
+          totalSteps++;
+          if (st.loaded) loadedSteps++;
+          const key = `${lesson.id}:${st.id}`;
+          if (appState.completed[key]) doneSteps++;
+
+          const btn = document.createElement('button');
+          btn.className = 'step-btn' + (lesson.id === appState.lessonId && idx === appState.stepIndex ? ' active' : '');
+          const badge = appState.completed[key]
+            ? '<span class="pill done">✓</span>'
+            : (st.loaded ? '<span class="pill pending">Listo</span>' : '<span class="pill pending">Pend.</span>');
+          btn.innerHTML = `<span>${st.num} ${st.title}</span>${badge}`;
+          btn.onclick = () => {
+            appState.lessonId = lesson.id;
+            appState.stepIndex = idx;
+            setView('course');
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+          stepsDiv.appendChild(btn);
+        });
+
+        group.appendChild(head);
+        group.appendChild(stepsDiv);
+        tree.appendChild(group);
+      });
+
+      document.getElementById('progress-label').textContent = `Completados: ${doneSteps} / ${totalSteps} pasos`;
+      document.getElementById('progress-fill').style.width = `${Math.round((doneSteps / Math.max(1, totalSteps)) * 100)}%`;
+      document.getElementById('loaded-label').textContent = `Pasos cargados en detalle: ${loadedSteps} de ${totalSteps}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function renderStep() {
+      const container = document.getElementById('view-course');
+      const lesson = window.COURSE_LESSONS[appState.lessonId];
+      if (!lesson) return;
+      const step = lesson.steps[appState.stepIndex];
+      const key = `${lesson.id}:${step.id}`;
+
+      let html = `
+        <div class="step-meta">
+          <div class="breadcrumb">${escapeHtml(lesson.title)} • Paso ${escapeHtml(step.num)}</div>
+          <h2>${escapeHtml(step.title)}</h2>
+        </div>
+      `;
+
+      if (!step.loaded) {
+        html += `
+          <div class="pending-box">
+            <h3>📥 Paso pendiente de cargar</h3>
+            <p>Archivo original esperado: <code>${step.id}_2.html</code></p>
+            <p style="color:var(--muted); font-size:0.9rem;">Sube este archivo HTML en el chat y te entregaré el archivo <code>data/leccion-${String(lesson.id).padStart(2,'0')}.js</code> actualizado con todo el contenido íntegro, videos, imágenes y cuestionarios.</p>
+          </div>
+        `;
+      } else {
+        step.blocks.forEach((b, bIdx) => {
+          if (b.type === 'paragraph') {
+            html += `<p>${escapeHtml(b.text)}</p>`;
+          } else if (b.type === 'heading') {
+            const tag = 'h' + (b.level || 3);
+            html += `<${tag}>${escapeHtml(b.text)}</${tag}>`;
+          } else if (b.type === 'list') {
+            const tag = b.ordered ? 'ol' : 'ul';
+            html += `<${tag}>` + b.items.map(it => `<li>${escapeHtml(it)}</li>`).join('') + `</${tag}>`;
+          } else if (b.type === 'callout') {
+            html += `<div class="callout ${b.style || 'subtle'}">${b.title ? `<div class="callout-title">${escapeHtml(b.title)}</div>` : ''}<div>${escapeHtml(b.text)}</div></div>`;
+          } else if (b.type === 'blockquote') {
+            html += `<blockquote>${escapeHtml(b.text)}</blockquote>`;
+          } else if (b.type === 'video') {
+            html += `
+              <div class="media-card video">
+                <div class="media-info">
+                  <h4>🎬 ${escapeHtml(b.title)}</h4>
+                  <p>Plataforma original: ${escapeHtml(b.platform)} • Requiere internet para reproducir</p>
+                </div>
+                <a class="btn" href="${b.url}" target="_blank" rel="noopener">▶ Abrir video original</a>
+              </div>
+            `;
+          } else if (b.type === 'pdf') {
+            html += `
+              <div class="media-card pdf">
+                <div class="media-info">
+                  <h4>📄 ${escapeHtml(b.title)}</h4>
+                  <p>${escapeHtml(b.desc || '')}<br>Archivo local esperado: <code>pdf/${escapeHtml(b.file)}</code></p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <a class="btn" href="pdf/${encodeURIComponent(b.file)}" target="_blank">📂 Abrir offline (pdf/)</a>
+                  <a class="btn secondary" href="${b.url}" target="_blank" rel="noopener">🌐 Enlace original</a>
+                </div>
+              </div>
+            `;
+          } else if (b.type === 'image') {
+            const fbId = `img-miss-${bIdx}`;
+            html += `
+              <figure class="img-figure">
+                <img src="img/${encodeURIComponent(b.file)}" alt="${escapeHtml(b.caption || b.file)}"
+                  onerror="this.style.display='none'; document.getElementById('${fbId}').style.display='block';" />
+                <div id="${fbId}" class="img-missing">
+                  <strong>🖼️ Imagen local no encontrada en <code>img/</code></strong><br>
+                  Copia el archivo <code>${escapeHtml(b.file)}</code> dentro de la carpeta <code>img/</code> para verla sin internet.<br>
+                  <a href="${b.url}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">Ver imagen original en línea ↗</a>
+                </div>
+                ${b.caption ? `<figcaption>${escapeHtml(b.caption)}</figcaption>` : ''}
+              </figure>
+            `;
+          } else if (b.type === 'quiz_fill') {
+            html += `<div class="quiz-box"><h3>✍️ ${escapeHtml(b.title)}</h3><p>${escapeHtml(b.instructions)}</p>`;
+            b.questions.forEach((q, qIdx) => {
+              const qId = `qf-${bIdx}-${qIdx}`;
+              const opts = PHRASE_TYPES.map(t => `<option value="${t}">${t}</option>`).join('');
+              html += `
+                <div class="quiz-q">
+                  <p>${qIdx + 1}. ${escapeHtml(q.prompt)}</p>
+                  <div class="quiz-controls">
+                    <select id="${qId}">
+                      <option value="">-- Selecciona el tipo --</option>
+                      ${opts}
+                    </select>
+                    <button class="btn secondary" onclick="checkFill('${qId}', ${bIdx}, ${qIdx})">Comprobar</button>
+                  </div>
+                  <div class="fb" id="${qId}-fb"></div>
+                </div>
+              `;
+            });
+            html += `</div>`;
+          } else if (b.type === 'quiz_mc') {
+            html += `<div class="quiz-box"><h3>📝 ${escapeHtml(b.title)}</h3>`;
+            b.questions.forEach((q, qIdx) => {
+              const qId = `qmc-${bIdx}-${qIdx}`;
+              html += `<div class="quiz-q"><p>${qIdx + 1}. ${escapeHtml(q.prompt)}</p>`;
+              q.options.forEach((opt, oIdx) => {
+                html += `<label style="display:block; margin:4px 0; cursor:pointer;"><input type="radio" name="${qId}" value="${oIdx}"> ${escapeHtml(opt)}</label>`;
+              });
+              html += `<button class="btn secondary" style="margin-top:6px;" onclick="checkMC('${qId}', ${bIdx}, ${qIdx})">Comprobar</button><div class="fb" id="${qId}-fb"></div></div>`;
+            });
+            html += `</div>`;
+          } else if (b.type === 'instructor') {
+            html += `
+              <details class="callout emphasized">
+                <summary style="cursor:pointer; font-weight:700;">👨‍🏫 Ver Trabajo del Instructor (clic para desplegar)</summary>
+                <pre style="white-space:pre-wrap; margin-top:10px; font-family:ui-monospace, monospace; font-size:0.9rem;">${escapeHtml(b.text)}</pre>
+              </details>
+            `;
+          }
+        });
+      }
+
+      const isDone = !!appState.completed[key];
+      html += `
+        <div class="step-footer">
+          <button class="btn secondary" onclick="navigateStep(-1)">← Paso anterior</button>
+          <button class="btn ${isDone ? 'secondary' : 'success'}" onclick="toggleDone('${key}')">
+            ${isDone ? '✓ Paso completado (desmarcar)' : '✓ Marcar paso como completado'}
+          </button>
+          <button class="btn" onclick="navigateStep(1)">Siguiente paso →</button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function checkFill(qId, bIdx, qIdx) {
+      const lesson = window.COURSE_LESSONS[appState.lessonId];
+      const q = lesson.steps[appState.stepIndex].blocks[bIdx].questions[qIdx];
+      const val = document.getElementById(qId).value.trim().toLowerCase();
+      const fb = document.getElementById(qId + '-fb');
+      if (!val) { fb.textContent = 'Elige una opción.'; fb.className = 'fb err'; return; }
+      const ok = q.answers.some(a => a.toLowerCase() === val);
+      if (ok) {
+        fb.textContent = '¡Correcto! ' + (q.hint || '');
+        fb.className = 'fb ok';
+      } else {
+        fb.textContent = 'Intenta de nuevo. Pista: ' + (q.hint || '');
+        fb.className = 'fb err';
+      }
+    }
+
+    function checkMC(qId, bIdx, qIdx) {
+      const lesson = window.COURSE_LESSONS[appState.lessonId];
+      const q = lesson.steps[appState.stepIndex].blocks[bIdx].questions[qIdx];
+      const sel = document.querySelector(`input[name="${qId}"]:checked`);
+      const fb = document.getElementById(qId + '-fb');
+      if (!sel) { fb.textContent = 'Selecciona una respuesta.'; fb.className = 'fb err'; return; }
+      if (parseInt(sel.value, 10) === q.correctIndex) {
+        fb.textContent = '¡Correcto! ' + (q.explanation || '');
+        fb.className = 'fb ok';
+      } else {
+        fb.textContent = 'Incorrecto. ' + (q.explanation || '');
+        fb.className = 'fb err';
+      }
+    }
+
+    function toggleDone(key) {
+      appState.completed[key] = !appState.completed[key];
+      saveState();
+      renderAll();
+    }
+
+    function navigateStep(delta) {
+      const lessons = getLessonsArray();
+      const curLIdx = lessons.findIndex(l => l.id === appState.lessonId);
+      let nextStep = appState.stepIndex + delta;
+      if (nextStep >= 0 && nextStep < lessons[curLIdx].steps.length) {
+        appState.stepIndex = nextStep;
+      } else if (delta > 0 && curLIdx + 1 < lessons.length) {
+        appState.lessonId = lessons[curLIdx + 1].id;
+        appState.stepIndex = 0;
+      } else if (delta < 0 && curLIdx - 1 >= 0) {
+        appState.lessonId = lessons[curLIdx - 1].id;
+        appState.stepIndex = lessons[curLIdx - 1].steps.length - 1;
+      }
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPdfs() {
+      const box = document.getElementById('pdf-list');
+      box.innerHTML = (window.COURSE_META.pdfs || []).map(p => `
+        <div class="media-card pdf">
+          <div class="media-info">
+            <h4>📄 ${escapeHtml(p.title)}</h4>
+            <p>${escapeHtml(p.desc)}<br>Ruta local: <code>pdf/${escapeHtml(p.file)}</code></p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn" href="pdf/${encodeURIComponent(p.file)}" target="_blank">📂 Abrir local</a>
+            <a class="btn secondary" href="${p.url}" target="_blank" rel="noopener">🌐 Descargar original</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLab() {
+      const c = document.getElementById('lab-container');
+      c.innerHTML = '';
+      appState.labLines.forEach((ln, idx) => {
+        const div = document.createElement('div');
+        div.className = 'lab-line';
+        const opts = PHRASE_TYPES.map(t => `<option value="${t}" ${ln.type===t?'selected':''}>${t}</option>`).join('');
+        div.innerHTML = `
+          <div style="flex:1 1 260px; padding-left:${(ln.indent||0)*22}px;">
+            <span contenteditable="true" onblur="appState.labLines[${idx}].text=this.innerText;saveState();">${escapeHtml(ln.text)}</span>
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+            <button class="btn secondary" onclick="chgLabIndent(${idx},-1)">◀</button>
+            <button class="btn secondary" onclick="chgLabIndent(${idx},1)">▶</button>
+            <select onchange="appState.labLines[${idx}].type=this.value;saveState();">${opts}</select>
+            <input type="text" value="${escapeHtml(ln.rel||'')}" placeholder="Relación" style="width:120px;" onchange="appState.labLines[${idx}].rel=this.value;saveState();" />
+            <button class="btn secondary" onclick="delLabLine(${idx})">✕</button>
+          </div>
+        `;
+        c.appendChild(div);
+      });
+    }
+    function chgLabIndent(i, d) {
+      appState.labLines[i].indent = Math.max(0, Math.min(8, (appState.labLines[i].indent||0)+d));
+      saveState(); renderLab();
+    }
+    function addLabLine() {
+      appState.labLines.push({ text: 'Nueva frase...', indent: 0, type: 'Unmarked', rel: '' });
+      saveState(); renderLab();
+    }
+    function delLabLine(i) {
+      if (appState.labLines.length <= 1) return;
+      appState.labLines.splice(i, 1); saveState(); renderLab();
+    }
+    function loadLabSample(k) {
+      appState.labLines = JSON.parse(JSON.stringify(LAB_SAMPLES[k]));
+      saveState(); renderLab();
+    }
+    function exportLab() {
+      const blob = new Blob([JSON.stringify(appState.labLines, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mi_fraseo.json';
+      a.click();
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderStep();
+    }
+
+    loadState();
+    setView(appState.view || 'course');
+    renderAll();
+  </script>
+</body>
+</html>

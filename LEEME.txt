@@ -1,0 +1,7 @@
+CURSO DE PHRASING (BIBLEARC) — VERSION OFFLINE EN ESPAÑOL
+=========================================================
+
+1. Descomprime esta carpeta en tu computador.
+2. Abre index.html con doble clic en cualquier navegador.
+3. Copia tus imágenes originales en la carpeta img/ y tus PDFs en pdf/.
+4. A medida que procesemos cada lección, solo reemplaza el archivo data/leccion-XX.js correspondiente.
