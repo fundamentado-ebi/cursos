@@ -233,7 +233,7 @@ window.COURSE_LESSONS[10] = {
     {
       "id": "111365",
       "num": "10.7",
-      "title": "No Desperdies tu Fraseo",
+      "title": "No Desperdicies tu Fraseo",
       "loaded": true,
       "blocks": [
         {

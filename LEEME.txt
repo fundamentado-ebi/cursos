@@ -1,7 +1,10 @@
-CURSO DE PHRASING (BIBLEARC) — VERSION OFFLINE EN ESPAÑOL
-=========================================================
+CURSO DE PHRASING (BIBLEARC) + ESTUDIO GUIADO DIALS — ESPAÑOL (OFFLINE + TUTOR IA)
+==================================================================================
 
-1. Descomprime esta carpeta en tu computador.
-2. Abre index.html con doble clic en cualquier navegador.
-3. Copia tus imágenes originales en la carpeta img/ y tus PDFs en pdf/.
-4. A medida que procesemos cada lección, solo reemplaza el archivo data/leccion-XX.js correspondiente.
+1. Abre index.html con doble clic en cualquier navegador moderno (100% compatible sin servidor).
+2. En «📚 Curso» tienes las 10 lecciones completas (107 pasos), imágenes locales en img/, cuestionarios y soluciones del instructor con sangría preservada.
+3. En «📄 Biblioteca PDF» tienes las 9 hojas de referencia oficiales locales (carpeta pdf/).
+4. En «🛠️ Estudio de Fraseo» puedes pegar uno o varios versículos bíblicos y recorrer los 5 Pases (DIALS) versículo a versículo:
+   - Modo A (100% Offline Guiado): Motor gramatical local, división entre palabras, extracción de frases, flechas SVG, las 27 relaciones y los 19 genitivos con pruebas diagnósticas y vínculos directos a cada lección.
+   - Modo B1 (Junto con el Estudiante + Tutor IA): Pistas socráticas, evaluación por pase y chat de dudas conectando una API Key opcional (Google Gemini u OpenAI/Compatible).
+   - Modo B2 (Proceso Completo por IA): Realiza automáticamente todo el fraseo paso a paso sobre cualquier texto bíblico y explica cada decisión pedagógicamente.

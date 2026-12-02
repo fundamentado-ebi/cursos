@@ -194,6 +194,7 @@
       margin: 18px 0;
       border-left: 4px solid var(--primary-2);
       background: var(--surface-alt);
+      white-space: pre-line;
     }
     .callout.prayer { background: var(--gold-soft); border-left-color: var(--gold); font-style: italic; }
     .callout.emphasized { background: #eff6ff; border-left-color: #1d4ed8; }
@@ -201,6 +202,20 @@
     .callout.rule { background: #fef3c7; border-left-color: #d97706; }
     body.dark .callout.rule { background: #451a03; }
     .callout-title { font-weight: 700; margin-bottom: 5px; font-style: normal; color: var(--primary); }
+    .instructor-details { white-space: normal; }
+    .instructor-pre {
+      white-space: pre-wrap;
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .media-card.doc { border-left: 5px solid #0d9488; }
 
     blockquote {
       margin: 18px 0;
@@ -315,15 +330,226 @@
       background: var(--surface-alt);
     }
 
-    .lab-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-bottom: 1px dashed var(--border);
-      background: var(--surface);
+    .main.studio-wide { max-width: 1280px; }
+
+    /* ================= ESTILOS DEL ESTUDIO GUIADO DE FRASEO (DIALS) ================= */
+    .st-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--border); margin-bottom: 14px;
+    }
+    .st-top-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .st-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .st-xs { padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; }
+    .st-lbl { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+    .st-mode-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px; margin-bottom: 14px;
+    }
+    .st-mode-btn {
+      text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--surface-alt);
+      color: var(--ink); cursor: pointer; transition: all 0.15s;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .st-mode-btn strong { font-size: 0.85rem; color: var(--primary); }
+    .st-mode-btn span { font-size: 0.75rem; color: var(--muted); }
+    .st-mode-btn:hover { border-color: var(--primary-2); }
+    .st-mode-btn.active {
+      background: #eff6ff; border-color: #2563eb;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+    body.dark .st-mode-btn.active { background: #172554; border-color: #38bdf8; }
+
+    .st-stepper {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      padding: 6px; background: var(--surface-alt); border-radius: 10px; border: 1px solid var(--border);
+    }
+    .st-step-tab {
+      flex: 1 1 110px; padding: 7px 10px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .st-step-tab:hover { background: var(--surface); color: var(--ink); }
+    .st-step-tab.done { color: var(--success); }
+    .st-step-tab.active {
+      background: var(--primary); color: #fff;
+    }
+    body.dark .st-step-tab.active { background: #0284c7; color: #fff; }
+
+    .st-verse-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding: 8px 12px; margin-bottom: 12px;
+      background: var(--gold-soft); border: 1px solid var(--border); border-radius: 9px;
+    }
+    .st-v-pill {
+      padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .st-v-pill.active { background: var(--gold); color: #0f172a; border-color: var(--gold); font-weight: 700; }
+
+    .st-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .st-workspace {
+      display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+      gap: 16px; align-items: start;
+    }
+    @media (max-width: 980px) {
+      .st-workspace { grid-template-columns: 1fr; }
+    }
+
+    .st-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    }
+    .st-canvas-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding: 8px 12px; margin-bottom: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px;
+    }
+    .st-action-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding: 10px 14px; margin-bottom: 10px; border-radius: 9px;
+      border-left: 4px solid var(--gold); background: var(--gold-soft); font-size: 0.84rem;
+    }
+
+    .st-canvas-box {
+      position: relative; border: 1px solid var(--border); border-radius: 11px;
+      background: var(--surface); overflow-x: auto;
+    }
+    .st-arrows-svg {
+      position: absolute; top: 0; left: 0; pointer-events: none; z-index: 2;
+    }
+    .st-row {
+      position: relative; z-index: 3; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 12px 8px 0; border-bottom: 1px dashed var(--border);
+      transition: background 0.12s;
+    }
+    .st-row:last-child { border-bottom: none; }
+    .st-row:hover { background: var(--surface-alt); }
+    .st-row.selected { background: rgba(56, 189, 248, 0.1); }
+    .st-row.is-context { opacity: 0.65; background: var(--surface-alt); }
+
+    .st-row-main {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 320px; min-width: 0;
+    }
+    .st-row-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px; flex-shrink: 0;
+    }
+    .st-node-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #64748b; flex-shrink: 0;
+      border: 2px solid var(--surface); box-shadow: 0 0 0 1px #64748b;
+    }
+    .st-node-dot.blue { background: #2563eb; box-shadow: 0 0 0 1px #2563eb; }
+    .st-node-dot.main-dot { background: var(--gold); width: 10px; height: 10px; box-shadow: 0 0 0 1.5px var(--gold); }
+
+    .st-v-tag {
+      font-size: 0.7rem; font-weight: 700; color: var(--muted);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 0 5px; border-radius: 4px; flex-shrink: 0;
+    }
+    .st-phrase-text { font-size: 0.95rem; line-height: 1.55; }
+    .st-word { padding: 1px 0; }
+    .st-split-gap {
+      display: inline-block; width: 10px; height: 18px; vertical-align: middle;
+      cursor: col-resize; position: relative; text-align: center;
+    }
+    .st-split-bar {
+      display: inline-block; width: 2px; height: 16px; background: transparent;
+      border-radius: 2px; transition: background 0.12s, transform 0.12s;
+    }
+    .st-split-gap:hover .st-split-bar {
+      background: #dc2626; transform: scaleY(1.25);
+    }
+    .st-word-pick {
+      background: var(--surface-alt); border: 1px dashed var(--primary);
+      color: var(--ink); border-radius: 5px; padding: 2px 6px; cursor: pointer; font-size: 0.9rem;
+    }
+    .st-word-pick:hover, .st-word-pick.sel {
+      background: #dbeafe; border-color: #2563eb; color: #1e3a8a; font-weight: 700;
+    }
+    .st-target-noun {
+      background: #dbeafe; color: #1e40af; padding: 1px 5px; border-radius: 4px;
+      border-bottom: 2px solid #2563eb; font-weight: 600;
+    }
+    body.dark .st-target-noun { background: #1e3a8a; color: #e0f2fe; }
+
+    .st-type-pill {
+      font-size: 0.71rem; font-weight: 700; padding: 1px 7px; border-radius: 99px;
+      border: 1.5px solid; background: var(--surface);
+    }
+    .st-rel-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 1px 8px; border-radius: 6px;
+      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+    }
+    body.dark .st-rel-pill { background: #451a03; color: #fde68a; }
+    .st-rel-pill.blue, .st-rel-pill.gen {
+      background: #dbeafe; color: #1e40af; border-color: #3b82f6;
+    }
+    body.dark .st-rel-pill.blue, body.dark .st-rel-pill.gen { background: #172554; color: #93c5fd; }
+    .st-badge { font-size: 0.69rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+    .st-badge.extracted { background: #fef3c7; color: #b45309; }
+    .st-badge.list-b { background: #e0e7ff; color: #3730a3; }
+    .st-main-tag { font-size: 0.73rem; font-weight: 700; color: var(--gold); padding: 2px 6px; }
+    .st-sel { max-width: 230px; font-size: 0.79rem; padding: 4px 7px; }
+
+    .st-side-col { position: sticky; top: 72px; }
+    .st-side-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+    .st-side-tab {
+      flex: 1; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--muted); font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .st-side-tab.active { background: var(--surface); color: var(--primary); border-color: var(--primary); }
+    .st-side-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .st-side-box.highlight { border-left: 4px solid var(--gold); background: var(--surface); }
+    .st-note-chip {
+      background: var(--surface-alt); border-left: 3px solid var(--primary-2);
+      padding: 6px 8px; border-radius: 5px; font-size: 0.8rem;
+    }
+    .st-chip-link {
+      background: var(--surface); border: 1px solid var(--border); color: var(--primary);
+      border-radius: 6px; padding: 4px 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .st-chip-link:hover { border-color: var(--primary); }
+    .st-link-btn {
+      background: none; border: none; color: var(--primary); font-weight: 700;
+      font-size: 0.8rem; padding: 0; cursor: pointer; text-decoration: underline;
+    }
+
+    .st-fb-item {
+      padding: 8px 10px; border-radius: 7px; font-size: 0.8rem; margin-bottom: 6px;
+      border-left: 3px solid var(--primary-2); background: var(--surface);
+    }
+    .st-fb-item.ok { border-left-color: var(--success); }
+    .st-fb-item.warn { border-left-color: #d97706; }
+    .st-chat-list { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .st-chat-msg { padding: 7px 9px; border-radius: 7px; font-size: 0.8rem; background: var(--surface); border: 1px solid var(--border); }
+    .st-chat-msg.usr { border-left: 3px solid var(--gold); }
+    .st-chat-msg.bot { border-left: 3px solid #2563eb; white-space: pre-line; }
+
+    .st-hhh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .st-hhh-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .st-hhh-box h4 { margin: 0 0 4px; color: var(--primary); font-size: 0.95rem; }
+    .st-hhh-q { font-size: 0.78rem; color: var(--muted); margin: 0 0 8px; }
+
+    .st-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 90;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .st-modal {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 14px; max-width: 560px; width: 100%; padding: 22px 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    @media print {
+      .topbar, .sidebar, .st-top-controls, .st-mode-bar, .st-stepper, .st-side-col, .step-footer, .btn { display: none !important; }
+      .layout { padding-top: 0 !important; }
+      .main, .main.studio-wide { max-width: 100% !important; padding: 0 !important; }
+      .paper { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      .st-workspace { display: block !important; }
     }
   </style>
 </head>
@@ -336,7 +562,7 @@
     <div class="topbar-actions">
       <button class="top-btn" id="nav-course" onclick="setView('course')">📚 Curso</button>
       <button class="top-btn" id="nav-pdfs" onclick="setView('pdfs')">📄 Biblioteca PDF</button>
-      <button class="top-btn" id="nav-lab" onclick="setView('lab')">🛠️ Laboratorio</button>
+      <button class="top-btn" id="nav-lab" onclick="setView('lab')">🛠️ Estudio de Fraseo</button>
       <button class="top-btn" onclick="toggleDark()" title="Modo claro/oscuro">🌓</button>
     </div>
   </header>
@@ -351,7 +577,7 @@
       <div id="sidebar-tree"></div>
     </aside>
 
-    <main class="main">
+    <main class="main" id="main-el">
       <div class="paper" id="view-course"></div>
 
       <div class="paper" id="view-pdfs" style="display:none;">
@@ -359,24 +585,11 @@
           <div class="breadcrumb">Recursos Oficiales del Curso</div>
           <h2>📄 Biblioteca de PDFs y Hojas de Referencia (Carpeta <code>pdf/</code>)</h2>
         </div>
-        <p>Coloca los archivos PDF descargados dentro de la carpeta <code>pdf/</code> con el nombre exacto indicado abajo para abrirlos 100% sin internet. Si aún no los has copiado, puedes abrir el enlace original cuando tengas conexión.</p>
+        <p>Archivos PDF oficiales disponibles sin internet desde tu carpeta local <code>pdf/</code> (o mediante su enlace original en línea).</p>
         <div id="pdf-list"></div>
       </div>
 
-      <div class="paper" id="view-lab" style="display:none;">
-        <div class="step-meta">
-          <div class="breadcrumb">Práctica Interactiva Offline</div>
-          <h2>🛠️ Laboratorio de Fraseo (DIALS)</h2>
-        </div>
-        <p>Practica los pases de <strong>Dividir</strong>, <strong>Sangrar</strong> y <strong>Etiquetar</strong> sin internet. Todo se guarda automáticamente en tu navegador.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <button class="btn secondary" onclick="loadLabSample('jn316')">Juan 3:16</button>
-          <button class="btn secondary" onclick="loadLabSample('2ts1')">2 Tesalonicenses 1:1–4</button>
-          <button class="btn secondary" onclick="addLabLine()">+ Línea</button>
-          <button class="btn secondary" onclick="exportLab()">⬇ Exportar JSON</button>
-        </div>
-        <div id="lab-container" style="border:1px solid var(--border); border-radius:10px; overflow:hidden;"></div>
-      </div>
+      <div class="paper" id="view-lab" style="display:none;"></div>
     </main>
   </div>
 
@@ -392,35 +605,19 @@
   <script src="data/leccion-08.js"></script>
   <script src="data/leccion-09.js"></script>
   <script src="data/leccion-10.js"></script>
+  <script src="data/phrasing-knowledge.js"></script>
+  <script src="data/phrasing-studio.js"></script>
 
   <script>
     const STATE_KEY = 'biblearc_phrasing_full_es_v1';
     const PHRASE_TYPES = ['Conjunction','Participle','Infinitive','Prepositional','Appositional','Relative','Substantival','Genitive','Unmarked'];
-
-    const LAB_SAMPLES = {
-      jn316: [
-        { text: 'Porque de tal manera amó Dios al mundo,', indent: 0, type: 'Conjunction', rel: '' },
-        { text: 'que dio a su Hijo unigénito,', indent: 1, type: 'Conjunction', rel: 'Result' },
-        { text: 'para que todo aquel que cree ... no se pierda,', indent: 2, type: 'Conjunction', rel: 'Purpose' },
-        { text: 'en él', indent: 3, type: 'Prepositional', rel: 'Extraída' },
-        { text: 'mas tenga vida eterna.', indent: 2, type: 'Conjunction', rel: 'Negative-Positive' }
-      ],
-      '2ts1': [
-        { text: 'Pablo, Silvano y Timoteo,', indent: 0, type: 'Unmarked', rel: 'Saludo' },
-        { text: 'a la iglesia de los tesalonicenses', indent: 1, type: 'Prepositional', rel: '' },
-        { text: 'en Dios nuestro Padre y en el Señor Jesucristo:', indent: 2, type: 'Prepositional', rel: '' },
-        { text: 'Gracia a vosotros y paz', indent: 0, type: 'Unmarked', rel: '' },
-        { text: 'de Dios nuestro Padre y del Señor Jesucristo.', indent: 1, type: 'Prepositional', rel: '' }
-      ]
-    };
 
     let appState = {
       view: 'course',
       lessonId: 1,
       stepIndex: 0,
       completed: {},
-      dark: false,
-      labLines: JSON.parse(JSON.stringify(LAB_SAMPLES.jn316))
+      dark: false
     };
 
     function loadState() {
@@ -458,10 +655,36 @@
         document.getElementById('view-' + id).style.display = (id === v) ? 'block' : 'none';
         document.getElementById('nav-' + id).classList.toggle('active', id === v);
       });
+      const mainEl = document.getElementById('main-el');
+      if (mainEl) mainEl.classList.toggle('studio-wide', v === 'lab');
       if (v === 'pdfs') renderPdfs();
-      if (v === 'lab') renderLab();
+      if (v === 'lab' && window.PhrasingStudio) {
+        window.PhrasingStudio.clearReturnContext();
+        window.PhrasingStudio.render();
+      }
+      if (v === 'course') renderStep();
       saveState();
     }
+
+    window.openCourseStepFromStudio = function(lessonId, stepIdx) {
+      appState.lessonId = lessonId;
+      appState.stepIndex = stepIdx || 0;
+      setView('course');
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const PHRASE_TYPE_LABELS = {
+      Conjunction: 'Conjunción (Conjunction)',
+      Participle: 'Participio / Gerundio (Participle)',
+      Infinitive: 'Infinitivo (Infinitive)',
+      Prepositional: 'Preposicional (Prepositional)',
+      Appositional: 'Aposicional (Appositional)',
+      Relative: 'Relativa (Relative)',
+      Substantival: 'Sustantival (Substantival)',
+      Genitive: 'Genitiva (Genitive)',
+      Unmarked: 'Sin marca / No marcada (Unmarked)'
+    };
 
     function renderSidebar() {
       const lessons = getLessonsArray();
@@ -474,8 +697,10 @@
         group.className = 'lesson-group' + (lesson.id === appState.lessonId ? ' open' : '');
         const head = document.createElement('button');
         head.className = 'lesson-head';
-        const lLoaded = lesson.steps.filter(s => s.loaded).length;
-        head.innerHTML = `<span>${lesson.shortTitle}</span><span style="font-size:0.74rem; color:var(--muted);">${lLoaded}/${lesson.steps.length}</span>`;
+        let lDone = 0;
+        lesson.steps.forEach(s => { if (appState.completed[`${lesson.id}:${s.id}`]) lDone++; });
+        const allLessonDone = lDone === lesson.steps.length && lesson.steps.length > 0;
+        head.innerHTML = `<span>${escapeHtml(lesson.shortTitle)}</span><span style="font-size:0.74rem; color:${allLessonDone ? 'var(--success)' : 'var(--muted)'}; font-weight:${allLessonDone ? '700' : '500'};">${allLessonDone ? '✓ ' : ''}${lDone}/${lesson.steps.length}</span>`;
         head.onclick = () => group.classList.toggle('open');
 
         const stepsDiv = document.createElement('div');
@@ -491,8 +716,8 @@
           btn.className = 'step-btn' + (lesson.id === appState.lessonId && idx === appState.stepIndex ? ' active' : '');
           const badge = appState.completed[key]
             ? '<span class="pill done">✓</span>'
-            : (st.loaded ? '<span class="pill pending">Listo</span>' : '<span class="pill pending">Pend.</span>');
-          btn.innerHTML = `<span>${st.num} ${st.title}</span>${badge}`;
+            : (!st.loaded ? '<span class="pill pending">Pend.</span>' : '');
+          btn.innerHTML = `<span>${escapeHtml(st.num)} ${escapeHtml(st.title)}</span>${badge}`;
           btn.onclick = () => {
             appState.lessonId = lesson.id;
             appState.stepIndex = idx;
@@ -510,11 +735,27 @@
 
       document.getElementById('progress-label').textContent = `Completados: ${doneSteps} / ${totalSteps} pasos`;
       document.getElementById('progress-fill').style.width = `${Math.round((doneSteps / Math.max(1, totalSteps)) * 100)}%`;
-      document.getElementById('loaded-label').textContent = `Pasos cargados en detalle: ${loadedSteps} de ${totalSteps}`;
+      const metaSub = (window.COURSE_META && window.COURSE_META.title) ? window.COURSE_META.title : `Contenido cargado: ${loadedSteps}/${totalSteps}`;
+      document.getElementById('loaded-label').textContent = metaSub;
     }
 
     function escapeHtml(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openAssignmentInStudio(lessonId) {
+      if (window.PhrasingStudio && typeof window.PhrasingStudio.loadCourseAssignment === 'function') {
+        setView('lab');
+        window.PhrasingStudio.loadCourseAssignment(lessonId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setView('lab');
+      }
     }
 
     function renderStep() {
@@ -523,11 +764,16 @@
       if (!lesson) return;
       const step = lesson.steps[appState.stepIndex];
       const key = `${lesson.id}:${step.id}`;
+      const isInstructorStep = /trabajo del instructor/i.test(step.title || '');
+      const isAssignmentStep = /^tarea:/i.test(step.title || '');
 
       let html = `
         <div class="step-meta">
           <div class="breadcrumb">${escapeHtml(lesson.title)} • Paso ${escapeHtml(step.num)}</div>
           <h2>${escapeHtml(step.title)}</h2>
+          ${window.PhrasingStudio && window.PhrasingStudio.hasReturnContext && window.PhrasingStudio.hasReturnContext()
+            ? `<div style="margin-top:10px;"><button class="btn secondary" onclick="setView('lab')">← Volver al Estudio de Fraseo activo</button></div>`
+            : ''}
         </div>
       `;
 
@@ -535,7 +781,7 @@
         html += `
           <div class="pending-box">
             <h3>📥 Paso pendiente de cargar</h3>
-            <p>Archivo original esperado: <code>${step.id}_2.html</code></p>
+            <p>Archivo original esperado: <code>${escapeHtml(step.id)}_2.html</code></p>
             <p style="color:var(--muted); font-size:0.9rem;">Sube este archivo HTML en el chat y te entregaré el archivo <code>data/leccion-${String(lesson.id).padStart(2,'0')}.js</code> actualizado con todo el contenido íntegro, videos, imágenes y cuestionarios.</p>
           </div>
         `;
@@ -550,7 +796,17 @@
             const tag = b.ordered ? 'ol' : 'ul';
             html += `<${tag}>` + b.items.map(it => `<li>${escapeHtml(it)}</li>`).join('') + `</${tag}>`;
           } else if (b.type === 'callout') {
-            html += `<div class="callout ${b.style || 'subtle'}">${b.title ? `<div class="callout-title">${escapeHtml(b.title)}</div>` : ''}<div>${escapeHtml(b.text)}</div></div>`;
+            const isSolutionCallout = (isInstructorStep && b.style === 'emphasized') || /soluci[oó]n oficial del instructor/i.test(b.title || '');
+            if (isSolutionCallout) {
+              html += `
+                <details class="callout emphasized instructor-details" open>
+                  <summary style="cursor:pointer; font-weight:700; color:var(--primary);">👨‍🏫 ${escapeHtml(b.title || 'Solución Oficial del Instructor')} <span style="font-weight:400; font-size:0.82rem; color:var(--muted);">(clic para mostrar/ocultar)</span></summary>
+                  <pre class="instructor-pre">${escapeHtml(b.text)}</pre>
+                </details>
+              `;
+            } else {
+              html += `<div class="callout ${escapeHtml(b.style || 'subtle')}">${b.title ? `<div class="callout-title">${escapeHtml(b.title)}</div>` : ''}<div>${escapeHtml(b.text)}</div></div>`;
+            }
           } else if (b.type === 'blockquote') {
             html += `<blockquote>${escapeHtml(b.text)}</blockquote>`;
           } else if (b.type === 'video') {
@@ -560,7 +816,7 @@
                   <h4>🎬 ${escapeHtml(b.title)}</h4>
                   <p>Plataforma original: ${escapeHtml(b.platform)} • Requiere internet para reproducir</p>
                 </div>
-                <a class="btn" href="${b.url}" target="_blank" rel="noopener">▶ Abrir video original</a>
+                <a class="btn" href="${escapeHtml(b.url)}" target="_blank" rel="noopener">▶ Abrir video original</a>
               </div>
             `;
           } else if (b.type === 'pdf') {
@@ -568,12 +824,22 @@
               <div class="media-card pdf">
                 <div class="media-info">
                   <h4>📄 ${escapeHtml(b.title)}</h4>
-                  <p>${escapeHtml(b.desc || '')}<br>Archivo local esperado: <code>pdf/${escapeHtml(b.file)}</code></p>
+                  <p>${escapeHtml(b.desc || '')}<br>Archivo local: <code>pdf/${escapeHtml(b.file)}</code></p>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <a class="btn" href="pdf/${encodeURIComponent(b.file)}" target="_blank">📂 Abrir offline (pdf/)</a>
-                  <a class="btn secondary" href="${b.url}" target="_blank" rel="noopener">🌐 Enlace original</a>
+                  <a class="btn secondary" href="${escapeHtml(b.url)}" target="_blank" rel="noopener">🌐 Enlace original</a>
                 </div>
+              </div>
+            `;
+          } else if (b.type === 'document') {
+            html += `
+              <div class="media-card doc">
+                <div class="media-info">
+                  <h4>🔗 ${escapeHtml(b.title)}</h4>
+                  <p>${escapeHtml(b.description || b.desc || 'Recurso complementario externo')}</p>
+                </div>
+                ${b.url ? `<a class="btn secondary" href="${escapeHtml(b.url)}" target="_blank" rel="noopener">↗ Abrir recurso</a>` : ''}
               </div>
             `;
           } else if (b.type === 'image') {
@@ -585,7 +851,7 @@
                 <div id="${fbId}" class="img-missing">
                   <strong>🖼️ Imagen local no encontrada en <code>img/</code></strong><br>
                   Copia el archivo <code>${escapeHtml(b.file)}</code> dentro de la carpeta <code>img/</code> para verla sin internet.<br>
-                  <a href="${b.url}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">Ver imagen original en línea ↗</a>
+                  <a href="${escapeHtml(b.url)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">Ver imagen original en línea ↗</a>
                 </div>
                 ${b.caption ? `<figcaption>${escapeHtml(b.caption)}</figcaption>` : ''}
               </figure>
@@ -594,13 +860,13 @@
             html += `<div class="quiz-box"><h3>✍️ ${escapeHtml(b.title)}</h3><p>${escapeHtml(b.instructions)}</p>`;
             b.questions.forEach((q, qIdx) => {
               const qId = `qf-${bIdx}-${qIdx}`;
-              const opts = PHRASE_TYPES.map(t => `<option value="${t}">${t}</option>`).join('');
+              const opts = PHRASE_TYPES.map(t => `<option value="${t}">${escapeHtml(PHRASE_TYPE_LABELS[t] || t)}</option>`).join('');
               html += `
                 <div class="quiz-q">
                   <p>${qIdx + 1}. ${escapeHtml(q.prompt)}</p>
                   <div class="quiz-controls">
                     <select id="${qId}">
-                      <option value="">-- Selecciona el tipo --</option>
+                      <option value="">-- Selecciona el tipo de frase --</option>
                       ${opts}
                     </select>
                     <button class="btn secondary" onclick="checkFill('${qId}', ${bIdx}, ${qIdx})">Comprobar</button>
@@ -623,13 +889,25 @@
             html += `</div>`;
           } else if (b.type === 'instructor') {
             html += `
-              <details class="callout emphasized">
+              <details class="callout emphasized instructor-details">
                 <summary style="cursor:pointer; font-weight:700;">👨‍🏫 Ver Trabajo del Instructor (clic para desplegar)</summary>
-                <pre style="white-space:pre-wrap; margin-top:10px; font-family:ui-monospace, monospace; font-size:0.9rem;">${escapeHtml(b.text)}</pre>
+                <pre class="instructor-pre">${escapeHtml(b.text)}</pre>
               </details>
             `;
           }
         });
+
+        if (isAssignmentStep) {
+          html += `
+            <div class="media-card" style="border-left:5px solid var(--gold); background:var(--gold-soft);">
+              <div class="media-info">
+                <h4>🛠️ Practica esta tarea en el Estudio Guiado de Fraseo (DIALS)</h4>
+                <p>Carga automáticamente <strong>${escapeHtml(lesson.passage || step.title)}</strong> para trabajarlo paso a paso (100% Offline o con Tutor IA).</p>
+              </div>
+              <button class="btn" onclick="openAssignmentInStudio(${lesson.id})">▶ Abrir en Estudio de Fraseo</button>
+            </div>
+          `;
+        }
       }
 
       const isDone = !!appState.completed[key];
@@ -711,56 +989,10 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <a class="btn" href="pdf/${encodeURIComponent(p.file)}" target="_blank">📂 Abrir local</a>
-            <a class="btn secondary" href="${p.url}" target="_blank" rel="noopener">🌐 Descargar original</a>
+            <a class="btn secondary" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">🌐 Descargar original</a>
           </div>
         </div>
       `).join('');
-    }
-
-    function renderLab() {
-      const c = document.getElementById('lab-container');
-      c.innerHTML = '';
-      appState.labLines.forEach((ln, idx) => {
-        const div = document.createElement('div');
-        div.className = 'lab-line';
-        const opts = PHRASE_TYPES.map(t => `<option value="${t}" ${ln.type===t?'selected':''}>${t}</option>`).join('');
-        div.innerHTML = `
-          <div style="flex:1 1 260px; padding-left:${(ln.indent||0)*22}px;">
-            <span contenteditable="true" onblur="appState.labLines[${idx}].text=this.innerText;saveState();">${escapeHtml(ln.text)}</span>
-          </div>
-          <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-            <button class="btn secondary" onclick="chgLabIndent(${idx},-1)">◀</button>
-            <button class="btn secondary" onclick="chgLabIndent(${idx},1)">▶</button>
-            <select onchange="appState.labLines[${idx}].type=this.value;saveState();">${opts}</select>
-            <input type="text" value="${escapeHtml(ln.rel||'')}" placeholder="Relación" style="width:120px;" onchange="appState.labLines[${idx}].rel=this.value;saveState();" />
-            <button class="btn secondary" onclick="delLabLine(${idx})">✕</button>
-          </div>
-        `;
-        c.appendChild(div);
-      });
-    }
-    function chgLabIndent(i, d) {
-      appState.labLines[i].indent = Math.max(0, Math.min(8, (appState.labLines[i].indent||0)+d));
-      saveState(); renderLab();
-    }
-    function addLabLine() {
-      appState.labLines.push({ text: 'Nueva frase...', indent: 0, type: 'Unmarked', rel: '' });
-      saveState(); renderLab();
-    }
-    function delLabLine(i) {
-      if (appState.labLines.length <= 1) return;
-      appState.labLines.splice(i, 1); saveState(); renderLab();
-    }
-    function loadLabSample(k) {
-      appState.labLines = JSON.parse(JSON.stringify(LAB_SAMPLES[k]));
-      saveState(); renderLab();
-    }
-    function exportLab() {
-      const blob = new Blob([JSON.stringify(appState.labLines, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'mi_fraseo.json';
-      a.click();
     }
 
     function renderAll() {
@@ -769,8 +1001,8 @@
     }
 
     loadState();
-    setView(appState.view || 'course');
     renderAll();
+    setView(appState.view || 'course');
   </script>
 </body>
 </html>
